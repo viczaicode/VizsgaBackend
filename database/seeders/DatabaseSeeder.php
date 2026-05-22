@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use app\Models\Kategoria;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            KategoriaSeeder::Class,
+            EsemenySeeder::Class
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        Kategoria::table('kategoriak')->insert([
+            ['id'=>0,'kategoria_nev'=>'zene'],
+            ['id'=>1,'kategoria_nev'=>'tánc'],
+            ['id'=>2,'kategoria_nev'=>'oktatás'],
+            ['id'=>3,'kategoria_nev'=>'kultúra'],
+            ['id'=>4,'kategoria_nev'=>'mozgás'],
+            ['id'=>5,'kategoria_nev'=>'kirándulás']
         ]);
     }
 }
